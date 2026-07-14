@@ -17,9 +17,47 @@ const defaultIcon = L.icon({
 
 function App() {
   const trips = [
-    { id: 1, title: 'Dengue in Koh Kood', year: 2026, month: 'May', route: 'Pcola → Dallas → HK → BKK → Koh Kood → BKK → HK → Dallas → Pcola', notes: 'Scuba dive cert and thinking I got Dengue Fever' },
-    { id: 2, title: 'Van Delivery', year: 2026, month: 'June', route: 'Pcola → Denver → Glacier NP → Spokane → Olympia → Bend → home', notes: 'Nok met the fam, first cold-water dive, Mom moved to Bend, World Cup on the whole time' },
-    { id: 3, title: 'LA Weekend', year: 2026, month: 'March', route: 'Pcola → Dallas → LA → Dallas → Pcola', notes: 'Nok fell asleep during the planetarium show, Hollywood, homeless bridge fire, Santa Monica' },
+    {
+      id: 1,
+      title: 'Dengue in Koh Kood',
+      year: 2026,
+      month: 'May',
+      notes: 'Scuba dive cert and thinking I got Dengue Fever',
+      stops: [
+        { name: 'Pensacola', coords: [30.42, -87.22] },
+        { name: 'Dallas', coords: [32.78, -96.80] },
+        { name: 'Hong Kong', coords: [22.32, 114.17] },
+        { name: 'Bangkok', coords: [13.76, 100.50] },
+        { name: 'Koh Kood', coords: [11.66, 102.55] },
+      ],
+    },
+    {
+      id: 2,
+      title: 'Van Delivery',
+      year: 2026,
+      month: 'June',
+      notes: 'Nok met the fam, first cold-water dive, Mom moved to Bend, World Cup on the whole time',
+      stops: [
+        { name: 'Pensacola', coords: [30.42, -87.22] },
+        { name: 'Denver', coords: [39.74, -104.99] },
+        { name: 'Glacier NP', coords: [48.70, -113.72] },
+        { name: 'Spokane', coords: [47.66, -117.43] },
+        { name: 'Olympia', coords: [47.04, -122.90] },
+        { name: 'Bend', coords: [44.06, -121.31] },
+      ],
+    },
+    {
+      id: 3,
+      title: 'LA Weekend',
+      year: 2026,
+      month: 'March',
+      notes: 'Nok fell asleep during the planetarium show, Hollywood, homeless bridge fire, Santa Monica',
+      stops: [
+        { name: 'Pensacola', coords: [30.42, -87.22] },
+        { name: 'Dallas', coords: [32.78, -96.80] },
+        { name: 'Los Angeles', coords: [34.05, -118.24] },
+      ],
+    },
   ]
 
   return (
@@ -40,7 +78,7 @@ function App() {
         <div key={trip.id}>
           <h2>{trip.title}</h2>
           <p>{trip.month} {trip.year}</p>
-          <p>Route: {trip.route}</p>
+          <p>Stops: {trip.stops.map((stop) => stop.name).join(' → ')}</p>
           <p>{trip.notes}</p>
         </div>
       ))}
