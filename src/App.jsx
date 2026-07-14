@@ -69,9 +69,17 @@ function App() {
           attribution='&copy; OpenStreetMap contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        <Marker position={[30.42, -87.22]} icon={defaultIcon}>
-          <Popup>Pensacola — home base 🏠</Popup>
-        </Marker>
+        {trips.map((trip) =>
+          trip.stops.map((stop) => (
+            <Marker key={`${trip.id}-${stop.name}`} position={stop.coords} icon={defaultIcon}>
+              <Popup>
+                <strong>{stop.name}</strong>
+                <br />
+                {trip.title} ({trip.month} {trip.year})
+              </Popup>
+          < /Marker>
+          ))
+        )}
       </MapContainer>
 
       {trips.map((trip) => (
