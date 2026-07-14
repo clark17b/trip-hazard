@@ -1,4 +1,4 @@
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
+import { MapContainer, TileLayer, Marker, Popup, Polyline } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png'
@@ -30,6 +30,7 @@ function App() {
         { name: 'Bangkok', coords: [13.76, 100.50] },
         { name: 'Koh Kood', coords: [11.66, 102.55] },
       ],
+      color: 'crimson'
     },
     {
       id: 2,
@@ -45,6 +46,7 @@ function App() {
         { name: 'Olympia', coords: [47.04, -122.90] },
         { name: 'Bend', coords: [44.06, -121.31] },
       ],
+      color: 'royalblue'
     },
     {
       id: 3,
@@ -57,6 +59,7 @@ function App() {
         { name: 'Dallas', coords: [32.78, -96.80] },
         { name: 'Los Angeles', coords: [34.05, -118.24] },
       ],
+      color: 'darkorange',
     },
   ]
 
@@ -69,6 +72,15 @@ function App() {
           attribution='&copy; OpenStreetMap contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
+
+        {trips.map((trip) => (
+          <Polyline
+            key={`line-${trip.id}`}
+            positions={trip.stops.map((stop) => stop.coords)}
+            color={trip.color}
+          />
+        ))}
+
         {trips.map((trip) =>
           trip.stops.map((stop) => (
             <Marker key={`${trip.id}-${stop.name}`} position={stop.coords} icon={defaultIcon}>
@@ -77,7 +89,7 @@ function App() {
                 <br />
                 {trip.title} ({trip.month} {trip.year})
               </Popup>
-          < /Marker>
+            </Marker>
           ))
         )}
       </MapContainer>
