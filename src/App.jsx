@@ -82,6 +82,11 @@ function App() {
     },
   ]
 
+  const filteredTrips =
+    selectedYear === 'All'
+      ? trips
+      : trips.filter((trip) => trip.year === Number(selectedYear))
+
   return (
     <div>
       <h1>Trip Hazard</h1>
@@ -102,7 +107,7 @@ function App() {
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        {trips.map((trip) => (
+        {filteredTrips.map((trip) => (
           <Polyline
             key={`line-${trip.id}`}
             positions={trip.stops.map((stop) => stop.coords)}
@@ -110,7 +115,7 @@ function App() {
           />
         ))}
 
-        {trips.map((trip) =>
+        {filteredTrips.map((trip) =>
           trip.stops.map((stop) => (
             <Marker key={`${trip.id}-${stop.name}`} position={stop.coords} icon={defaultIcon}>
               <Popup>
@@ -123,7 +128,7 @@ function App() {
         )}
       </MapContainer>
 
-      {trips.map((trip) => (
+      {filteredTrips.map((trip) => (
         <div key={trip.id}>
           <h2>{trip.title}</h2>
           <p>{trip.month} {trip.year}</p>
