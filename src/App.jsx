@@ -22,6 +22,7 @@ function App() {
       title: 'Dengue in Koh Kood',
       year: 2026,
       month: 'May',
+      color: 'crimson',
       notes: 'Scuba dive cert and thinking I got Dengue Fever',
       stops: [
         { name: 'Pensacola', coords: [30.42, -87.22] },
@@ -30,13 +31,13 @@ function App() {
         { name: 'Bangkok', coords: [13.76, 100.50] },
         { name: 'Koh Kood', coords: [11.66, 102.55] },
       ],
-      color: 'crimson'
     },
     {
       id: 2,
       title: 'Van Delivery',
       year: 2026,
       month: 'June',
+      color: 'royalblue',
       notes: 'Nok met the fam, first cold-water dive, Mom moved to Bend, World Cup on the whole time',
       stops: [
         { name: 'Pensacola', coords: [30.42, -87.22] },
@@ -46,20 +47,36 @@ function App() {
         { name: 'Olympia', coords: [47.04, -122.90] },
         { name: 'Bend', coords: [44.06, -121.31] },
       ],
-      color: 'royalblue'
     },
     {
       id: 3,
       title: 'LA Weekend',
       year: 2026,
       month: 'March',
+      color: 'darkorange',
       notes: 'Nok fell asleep during the planetarium show, Hollywood, homeless bridge fire, Santa Monica',
       stops: [
         { name: 'Pensacola', coords: [30.42, -87.22] },
         { name: 'Dallas', coords: [32.78, -96.80] },
         { name: 'Los Angeles', coords: [34.05, -118.24] },
       ],
-      color: 'darkorange',
+    },
+    {
+      id: 4,
+      title: '3 Gen Camping',
+      year: 2025,
+      month: 'June–July',
+      color: 'seagreen',
+      notes: 'Dad, grandpa, and I. NM camping, off-roading, hiking, living minimal in nature, deer sheds',
+      stops: [
+        { name: 'Bloomington, IN', coords: [39.17, -86.53] },
+        { name: 'Santa Fe', coords: [35.69, -105.94] },
+        { name: 'Taos', coords: [36.41, -105.57] },
+        { name: 'Albuquerque', coords: [35.08, -106.65] },
+        { name: 'Great Sand Dunes NP', coords: [37.79, -105.51] },
+        { name: 'Rocky Mountain NP', coords: [40.34, -105.68] },
+        { name: 'Bloomington, IN', coords: [39.17, -86.53] },
+      ],
     },
   ]
 
