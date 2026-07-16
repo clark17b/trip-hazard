@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, Polyline } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
@@ -16,6 +17,7 @@ const defaultIcon = L.icon({
 })
 
 function App() {
+  const [selectedYear, setSelectedYear] = useState('All')
   const trips = [
     {
       id: 1,
@@ -83,6 +85,16 @@ function App() {
   return (
     <div>
       <h1>Trip Hazard</h1>
+
+      <div>
+        <label>Filter by year: </label>
+        <select value={selectedYear} onChange={(e) => setSelectedYear(e.target.value)}>
+          <option value="All">All</option>
+          <option value="2026">2026</option>
+          <option value="2025">2025</option>
+        </select>
+        <p>Currently showing: {selectedYear}</p>
+      </div>
 
       <MapContainer center={[20, 0]} zoom={2} style={{ height: '500px', width: '100%' }}>
         <TileLayer
