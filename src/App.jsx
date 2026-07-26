@@ -24,6 +24,7 @@ function App() {
       title: 'Dengue in Koh Kood',
       year: 2026,
       month: 'May',
+      people: ['Nok'],
       color: 'crimson',
       notes: 'Scuba dive cert and thinking I got Dengue Fever',
       stops: [
@@ -39,6 +40,7 @@ function App() {
       title: 'Van Delivery',
       year: 2026,
       month: 'June',
+      people: ['Nok', 'Elias', 'Mom', 'Jack', 'Tante', 'Aunty K', 'Tootoo', 'Grandma Kathy'],
       color: 'royalblue',
       notes: 'Nok met the fam, first cold-water dive, Mom moved to Bend, World Cup on the whole time',
       stops: [
@@ -55,6 +57,7 @@ function App() {
       title: 'LA Weekend',
       year: 2026,
       month: 'March',
+      people: ['Nok'],
       color: 'darkorange',
       notes: 'Nok fell asleep during the planetarium show, Hollywood, homeless bridge fire, Santa Monica',
       stops: [
@@ -69,6 +72,7 @@ function App() {
       year: 2025,
       month: 'June–July',
       color: 'seagreen',
+      people: ['Dad', 'Grandpa'],
       notes: 'Dad, grandpa, and I. NM camping, off-roading, hiking, living minimal in nature, deer sheds',
       stops: [
         { name: 'Bloomington, IN', coords: [39.17, -86.53] },
